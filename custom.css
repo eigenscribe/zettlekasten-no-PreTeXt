@@ -1,0 +1,774 @@
+/*
+ * Zettelkasten Math Journal - PreTeXt Custom Theme
+ * 
+ * Usage: Place this file at publication/html/custom.css in your PreTeXt project
+ * 
+ * PreTeXt Assumptions:
+ * - Root element has .pretext class
+ * - Main content wrapped in .ptx-content
+ * - MathJax renders math within .MathJax containers
+ * - Standard PreTeXt semantic elements: article, section, .theorem, .definition, .proof, etc.
+ * - Background image (wisp-bg.jpg) should be placed in publication/html/images/
+ */
+
+/* ============================================
+   CSS VARIABLES (Design Tokens)
+   ============================================ */
+:root {
+  /* Colors */
+  --zk-color-bg: #0d1117;
+  --zk-color-surface: #161b22;
+  --zk-color-primary: #14b5ff;
+  --zk-color-secondary: #f78166;
+  --zk-color-text: whitesmoke;
+  --zk-color-muted: #8b949e;
+  --zk-color-link: #7652f5;
+  --zk-color-link-hover: #5e17eb;
+  --zk-color-math: #00f5db;
+  --zk-color-warning: #ffa657;
+
+  /* Gradients */
+  --zk-gradient-light-to-dark-blue: linear-gradient(to right bottom, #00e8ff, #14b5ff, #3a98ff, #0070eb);
+  --zk-gradient-cyan-to-blue: linear-gradient(130deg, #00ffee, #0a95eb);
+  --zk-gradient-blue-to-purple: linear-gradient(to right bottom, #00e8ff, #14b5ff, #5280ff, #7952f5);
+
+  /* Typography */
+  --zk-font-heading: 'Aclonica', sans-serif;
+  --zk-font-body: 'Merriweather', Georgia, serif;
+  --zk-font-mono: 'Fira Code', 'Consolas', monospace;
+  --zk-font-math: 'Times New Roman', serif;
+
+  /* Spacing */
+  --zk-space-xs: 0.25rem;
+  --zk-space-sm: 0.5rem;
+  --zk-space-md: 1rem;
+  --zk-space-lg: 1.5rem;
+  --zk-space-xl: 2rem;
+
+  /* Borders */
+  --zk-radius-sm: 4px;
+  --zk-radius-md: 8px;
+  --zk-radius-lg: 16px;
+  --zk-radius-pill: 50px;
+
+  /* Glass effect */
+  --zk-glass-bg: rgba(0, 0, 0, 0.6);
+  --zk-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   FONT IMPORTS
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Merriweather:wght@300;400;700&family=Fira+Code&display=swap');
+
+/* ============================================
+   BASE STYLES (Scoped to .pretext)
+   ============================================ */
+.pretext {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-color: var(--zk-color-bg);
+  background-image: url('images/wisp-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: var(--zk-font-body);
+  color: var(--zk-color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+.pretext *,
+.pretext *::before,
+.pretext *::after {
+  box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+.pretext ::-webkit-scrollbar {
+  width: 10px;
+}
+
+.pretext ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.pretext ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00ffee, #14b5ff);
+  border-radius: 5px;
+}
+
+.pretext ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00ffff, #00e8ff);
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+/* Headings - All use Aclonica */
+.pretext h1,
+.pretext h2,
+.pretext h3,
+.pretext h4,
+.pretext h5,
+.pretext h6,
+.ptx-content h1,
+.ptx-content h2,
+.ptx-content h3,
+.ptx-content h4,
+.ptx-content h5,
+.ptx-content h6 {
+  font-family: var(--zk-font-heading);
+  font-weight: 400;
+  margin-top: var(--zk-space-xl);
+  margin-bottom: var(--zk-space-lg);
+  line-height: 1.3;
+}
+
+/* Main Title (h1) - Gradient text */
+.ptx-content h1,
+.pretext article > header h1,
+.pretext .frontmatter h1 {
+  font-size: 2.5rem;
+  background: var(--zk-gradient-blue-to-purple);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  margin-top: 0;
+}
+
+/* Section headings */
+.ptx-content h2,
+.pretext section > header h2 {
+  font-size: 1.65rem;
+  color: var(--zk-color-primary);
+  padding-bottom: var(--zk-space-sm);
+  border-bottom: 2px solid rgba(20, 181, 255, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.ptx-content h3,
+.pretext section h3 {
+  font-size: 1.35rem;
+  color: var(--zk-color-primary);
+}
+
+.ptx-content h4,
+.pretext section h4 {
+  font-size: 1.15rem;
+  color: var(--zk-color-primary);
+}
+
+/* Body text - Merriweather serif */
+.ptx-content p,
+.pretext p {
+  font-family: var(--zk-font-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  letter-spacing: 0.2px;
+  color: var(--zk-color-text);
+  margin-bottom: var(--zk-space-lg);
+}
+
+/* ============================================
+   LINKS
+   ============================================ */
+.pretext a,
+.ptx-content a {
+  color: var(--zk-color-link);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.pretext a:hover,
+.ptx-content a:hover {
+  color: var(--zk-color-link-hover);
+  text-decoration: underline;
+}
+
+/* ============================================
+   ZETTELKASTEN CARD STYLING (Main Content Container)
+   ============================================ */
+.ptx-content,
+.pretext article,
+.pretext main {
+  background: var(--zk-glass-bg);
+  border: 1px solid var(--zk-glass-border);
+  border-radius: var(--zk-radius-lg);
+  padding: var(--zk-space-xl);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  margin: var(--zk-space-xl) auto;
+}
+
+/* ============================================
+   ABSTRACT / SUMMARY
+   ============================================ */
+.pretext .abstract,
+.ptx-content .abstract,
+.pretext .summary,
+.ptx-content .summary {
+  background: rgba(255, 255, 255, 0.10);
+  border-left: 3px solid var(--zk-color-primary);
+  padding: var(--zk-space-lg);
+  margin-bottom: var(--zk-space-xl);
+  border-radius: var(--zk-radius-sm);
+}
+
+.pretext .abstract h3,
+.ptx-content .abstract h3,
+.pretext .abstract .title,
+.ptx-content .abstract .title {
+  font-family: var(--zk-font-heading);
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--zk-color-primary);
+  margin-bottom: var(--zk-space-md);
+  margin-top: 0;
+}
+
+.pretext .abstract p,
+.ptx-content .abstract p {
+  color: var(--zk-color-muted);
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   MATHEMATICS (MathJax Integration)
+   ============================================ */
+.pretext .displaymath,
+.ptx-content .displaymath,
+.pretext mjx-container[display="true"],
+.ptx-content mjx-container[display="true"] {
+  background: rgba(0, 245, 219, 0.05);
+  border: 1px solid rgba(0, 245, 219, 0.2);
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-lg);
+  margin: var(--zk-space-lg) 0;
+  overflow-x: auto;
+}
+
+.pretext .MathJax,
+.ptx-content .MathJax,
+.pretext mjx-container,
+.ptx-content mjx-container {
+  color: var(--zk-color-math) !important;
+}
+
+/* Inline math */
+.pretext mjx-container:not([display="true"]),
+.ptx-content mjx-container:not([display="true"]) {
+  color: var(--zk-color-math) !important;
+}
+
+/* ============================================
+   THEOREM-LIKE ENVIRONMENTS
+   ============================================ */
+.pretext .theorem-like,
+.ptx-content .theorem-like,
+.pretext .theorem,
+.pretext .lemma,
+.pretext .corollary,
+.pretext .proposition,
+.pretext .claim,
+.pretext .fact,
+.pretext .identity,
+.pretext .conjecture,
+.ptx-content .theorem,
+.ptx-content .lemma,
+.ptx-content .corollary,
+.ptx-content .proposition {
+  background: rgba(147, 51, 234, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-left: 3px solid #a855f7;
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-lg);
+  margin: var(--zk-space-lg) 0;
+}
+
+.pretext .theorem-like > .heading,
+.pretext .theorem > .heading,
+.ptx-content .theorem > .heading {
+  font-family: var(--zk-font-heading);
+  font-size: 1rem;
+  color: #d8b4fe;
+  margin-bottom: var(--zk-space-md);
+}
+
+/* ============================================
+   DEFINITION-LIKE ENVIRONMENTS
+   ============================================ */
+.pretext .definition-like,
+.ptx-content .definition-like,
+.pretext .definition,
+.ptx-content .definition {
+  background: rgba(20, 181, 255, 0.08);
+  border: 1px solid rgba(20, 181, 255, 0.3);
+  border-left: 3px solid var(--zk-color-primary);
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-lg);
+  margin: var(--zk-space-lg) 0;
+}
+
+.pretext .definition > .heading,
+.ptx-content .definition > .heading {
+  font-family: var(--zk-font-heading);
+  font-size: 1rem;
+  color: var(--zk-color-primary);
+  margin-bottom: var(--zk-space-md);
+}
+
+/* ============================================
+   PROOF ENVIRONMENTS
+   ============================================ */
+.pretext .proof,
+.ptx-content .proof {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--zk-glass-border);
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-lg);
+  margin: var(--zk-space-lg) 0;
+}
+
+.pretext .proof > .heading,
+.ptx-content .proof > .heading {
+  font-family: var(--zk-font-heading);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--zk-color-muted);
+  margin-bottom: var(--zk-space-md);
+}
+
+/* ============================================
+   EXAMPLE / REMARK ENVIRONMENTS
+   ============================================ */
+.pretext .example-like,
+.ptx-content .example-like,
+.pretext .example,
+.pretext .remark,
+.ptx-content .example,
+.ptx-content .remark {
+  background: rgba(0, 245, 219, 0.06);
+  border: 1px solid rgba(0, 245, 219, 0.25);
+  border-left: 3px solid var(--zk-color-math);
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-lg);
+  margin: var(--zk-space-lg) 0;
+}
+
+.pretext .example > .heading,
+.ptx-content .example > .heading {
+  font-family: var(--zk-font-heading);
+  font-size: 1rem;
+  color: var(--zk-color-math);
+  margin-bottom: var(--zk-space-md);
+}
+
+/* ============================================
+   WARNING / CAUTION (AI Warning style)
+   ============================================ */
+.pretext .warning,
+.pretext .caution,
+.ptx-content .warning,
+.ptx-content .caution {
+  background: rgba(255, 166, 87, 0.1);
+  border: 1px solid var(--zk-color-warning);
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-md);
+  margin: var(--zk-space-lg) 0;
+  color: var(--zk-color-warning);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+.pretext pre,
+.ptx-content pre,
+.pretext code,
+.ptx-content code {
+  font-family: var(--zk-font-mono);
+  font-size: 0.875rem;
+}
+
+.pretext pre,
+.ptx-content pre {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--zk-glass-border);
+  border-radius: var(--zk-radius-sm);
+  padding: var(--zk-space-md);
+  overflow-x: auto;
+  color: var(--zk-color-math);
+  line-height: 1.5;
+  margin: var(--zk-space-lg) 0;
+}
+
+.pretext code,
+.ptx-content code {
+  background: rgba(0, 245, 219, 0.1);
+  padding: 0.1em 0.4em;
+  border-radius: var(--zk-radius-sm);
+  color: var(--zk-color-math);
+}
+
+.pretext pre code,
+.ptx-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* ============================================
+   TAGS / KEYWORDS (Pill style)
+   ============================================ */
+.pretext .keywords,
+.ptx-content .keywords,
+.pretext .tags,
+.ptx-content .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zk-space-sm);
+  margin: var(--zk-space-md) 0;
+}
+
+.pretext .keyword,
+.ptx-content .keyword,
+.pretext .tag,
+.ptx-content .tag {
+  font-family: var(--zk-font-heading);
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  background: linear-gradient(145deg, rgba(0, 232, 255, 0.2), rgba(0, 112, 235, 0.2));
+  border: 1px solid rgba(20, 181, 255, 0.5);
+  border-radius: var(--zk-radius-pill);
+  color: #5ddbff;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  font-weight: 500;
+}
+
+.pretext .keyword:hover,
+.ptx-content .keyword:hover,
+.pretext .tag:hover,
+.ptx-content .tag:hover {
+  background: linear-gradient(145deg, rgba(0, 232, 255, 0.3), rgba(0, 112, 235, 0.3));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(20, 181, 255, 0.3);
+}
+
+/* ============================================
+   NOTE ID BADGE (Purple gradient, square corners)
+   ============================================ */
+.pretext .note-id,
+.ptx-content .note-id,
+.pretext .docinfo .date,
+.ptx-content .docinfo .date {
+  font-family: var(--zk-font-mono);
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  background: linear-gradient(145deg, rgba(147, 51, 234, 0.2), rgba(109, 40, 217, 0.2));
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  border-radius: var(--zk-radius-sm);
+  color: #d8b4fe;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+/* ============================================
+   REFERENCES / BIBLIOGRAPHY
+   ============================================ */
+.pretext .references,
+.ptx-content .references,
+.pretext .bibliography,
+.ptx-content .bibliography {
+  margin-top: var(--zk-space-xl);
+  padding: var(--zk-space-lg);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--zk-radius-md);
+  border-left: 3px solid var(--zk-color-primary);
+}
+
+.pretext .references h2,
+.pretext .references h3,
+.ptx-content .references h2,
+.ptx-content .references h3,
+.pretext .bibliography h2,
+.ptx-content .bibliography h2 {
+  font-family: var(--zk-font-heading);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--zk-color-primary);
+  margin-bottom: var(--zk-space-lg);
+  letter-spacing: 0.5px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pretext .bibitem,
+.ptx-content .bibitem,
+.pretext .bib,
+.ptx-content .bib {
+  margin-bottom: var(--zk-space-lg);
+  padding-bottom: var(--zk-space-lg);
+  border-bottom: 1px solid var(--zk-glass-border);
+  color: var(--zk-color-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.pretext .bibitem:last-child,
+.ptx-content .bibitem:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ============================================
+   LINKED NOTES / CROSS-REFERENCES
+   ============================================ */
+.pretext .xref,
+.ptx-content .xref,
+.pretext .cross-reference,
+.ptx-content .cross-reference {
+  padding: var(--zk-space-xs) var(--zk-space-md);
+  background: rgba(245, 245, 245, 0.12);
+  border: 1px solid rgba(245, 245, 245, 0.2);
+  border-radius: var(--zk-radius-sm);
+  color: var(--zk-color-text);
+  transition: all 0.3s ease;
+  font-family: var(--zk-font-body);
+  font-size: 0.875rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pretext .xref:hover,
+.ptx-content .xref:hover {
+  background: rgba(245, 245, 245, 0.18);
+  border-color: var(--zk-color-primary);
+  color: var(--zk-color-primary);
+  transform: translateX(4px);
+  box-shadow: 0 2px 6px rgba(20, 181, 255, 0.2);
+  text-decoration: none;
+}
+
+/* ============================================
+   LISTS
+   ============================================ */
+.pretext ul,
+.pretext ol,
+.ptx-content ul,
+.ptx-content ol {
+  margin: var(--zk-space-lg) 0;
+  padding-left: var(--zk-space-xl);
+  color: var(--zk-color-text);
+}
+
+.pretext li,
+.ptx-content li {
+  margin-bottom: var(--zk-space-sm);
+  line-height: 1.7;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+.pretext table,
+.ptx-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--zk-space-lg) 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--zk-radius-md);
+  overflow: hidden;
+}
+
+.pretext th,
+.ptx-content th {
+  font-family: var(--zk-font-heading);
+  font-size: 0.9rem;
+  color: var(--zk-color-primary);
+  background: rgba(20, 181, 255, 0.1);
+  padding: var(--zk-space-md);
+  text-align: left;
+  border-bottom: 2px solid rgba(20, 181, 255, 0.3);
+}
+
+.pretext td,
+.ptx-content td {
+  padding: var(--zk-space-md);
+  border-bottom: 1px solid var(--zk-glass-border);
+}
+
+.pretext tr:hover,
+.ptx-content tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ============================================
+   FIGURES / IMAGES
+   ============================================ */
+.pretext figure,
+.ptx-content figure {
+  margin: var(--zk-space-xl) 0;
+  text-align: center;
+}
+
+.pretext figure img,
+.ptx-content figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--zk-radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.pretext figcaption,
+.ptx-content figcaption {
+  font-family: var(--zk-font-body);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--zk-color-muted);
+  margin-top: var(--zk-space-md);
+}
+
+/* ============================================
+   NAVIGATION (TOC Sidebar - if using PreTeXt's default layout)
+   ============================================ */
+.pretext nav,
+.pretext .toc,
+.pretext .ptx-toc {
+  background: var(--zk-glass-bg);
+  border-right: 1px solid var(--zk-glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pretext nav a,
+.pretext .toc a,
+.pretext .ptx-toc a {
+  font-family: var(--zk-font-heading);
+  color: var(--zk-color-muted);
+  text-decoration: none;
+  padding: var(--zk-space-sm) var(--zk-space-md);
+  display: block;
+  transition: all 0.3s ease;
+  border-radius: var(--zk-radius-md);
+}
+
+.pretext nav a:hover,
+.pretext .toc a:hover,
+.pretext .ptx-toc a:hover {
+  color: var(--zk-color-primary);
+  background: rgba(20, 181, 255, 0.1);
+}
+
+.pretext nav a.active,
+.pretext .toc a.active,
+.pretext .ptx-toc a.active {
+  color: var(--zk-color-primary);
+  background: rgba(20, 181, 255, 0.15);
+}
+
+/* ============================================
+   HEADER / PAGE TITLE
+   ============================================ */
+.pretext header,
+.pretext .ptx-masthead {
+  background: var(--zk-glass-bg);
+  border-bottom: 1px solid var(--zk-glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: var(--zk-space-md) var(--zk-space-lg);
+}
+
+.pretext header .title,
+.pretext .ptx-masthead .title {
+  font-family: var(--zk-font-heading);
+  font-size: 1.5rem;
+  background: var(--zk-gradient-cyan-to-blue);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.pretext footer,
+.pretext .ptx-footer {
+  background: var(--zk-glass-bg);
+  border-top: 1px solid var(--zk-glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: var(--zk-space-lg);
+  text-align: center;
+  color: var(--zk-color-muted);
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  .ptx-content,
+  .pretext article,
+  .pretext main {
+    padding: var(--zk-space-md);
+    margin: var(--zk-space-md);
+    border-radius: var(--zk-radius-md);
+  }
+
+  .ptx-content h1,
+  .pretext article > header h1 {
+    font-size: 2rem;
+  }
+
+  .ptx-content h2,
+  .pretext section > header h2 {
+    font-size: 1.4rem;
+  }
+
+  .pretext nav,
+  .pretext .toc,
+  .pretext .ptx-toc {
+    position: static;
+    width: 100%;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  .pretext {
+    background: white;
+    color: black;
+  }
+
+  .ptx-content,
+  .pretext article {
+    background: white;
+    box-shadow: none;
+    border: none;
+  }
+
+  .pretext a {
+    color: black;
+  }
+
+  .pretext .MathJax,
+  .ptx-content .MathJax {
+    color: black !important;
+  }
+}
