@@ -1,0 +1,214 @@
+/*
+ * Zettelkasten Knowledge Graph - Standalone CSS
+ * For use with PreTeXt or any static HTML site
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Merriweather:wght@400;700&display=swap');
+
+:root {
+  --zk-color-bg: #0d1117;
+  --zk-color-surface: #161b22;
+  --zk-color-primary: #14b5ff;
+  --zk-color-text: whitesmoke;
+  --zk-color-muted: #8b949e;
+  --zk-glass-bg: rgba(0, 0, 0, 0.6);
+  --zk-glass-border: rgba(255, 255, 255, 0.1);
+  --zk-gradient-cyan-to-blue: linear-gradient(130deg, #00ffee, #0a95eb);
+  --zk-font-heading: 'Aclonica', sans-serif;
+  --zk-font-body: 'Merriweather', Georgia, serif;
+  --zk-radius-md: 8px;
+  --zk-radius-lg: 16px;
+  --zk-space-sm: 0.5rem;
+  --zk-space-md: 1rem;
+  --zk-space-lg: 1.5rem;
+  --zk-space-xl: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.graph-page {
+  background-color: var(--zk-color-bg);
+  background-image: url('images/wisp-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: var(--zk-font-body);
+  color: var(--zk-color-text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.graph-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--zk-space-xl);
+}
+
+.graph-header {
+  text-align: center;
+  margin-bottom: var(--zk-space-xl);
+}
+
+.graph-title {
+  font-family: var(--zk-font-heading);
+  font-size: 2.5rem;
+  background: var(--zk-gradient-cyan-to-blue);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  margin-bottom: var(--zk-space-sm);
+}
+
+.graph-subtitle {
+  font-size: 1rem;
+  color: var(--zk-color-muted);
+}
+
+.graph-canvas-container {
+  background: var(--zk-glass-bg);
+  border: 1px solid var(--zk-glass-border);
+  border-radius: var(--zk-radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  min-height: 600px;
+  position: relative;
+}
+
+#graph-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  display: block;
+}
+
+.graph-legend {
+  margin-top: var(--zk-space-xl);
+  padding: var(--zk-space-lg);
+  background: var(--zk-glass-bg);
+  border: 1px solid var(--zk-glass-border);
+  border-radius: var(--zk-radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.graph-legend h3 {
+  font-family: var(--zk-font-heading);
+  font-size: 1.1rem;
+  color: var(--zk-color-primary);
+  margin-bottom: var(--zk-space-md);
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zk-space-lg);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--zk-space-sm);
+  font-size: 0.875rem;
+  color: var(--zk-color-text);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.node-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid var(--zk-color-primary);
+  border-radius: var(--zk-radius-md);
+  padding: var(--zk-space-sm) var(--zk-space-md);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+  max-width: 300px;
+}
+
+.node-tooltip.visible {
+  opacity: 1;
+}
+
+.tooltip-title {
+  font-family: var(--zk-font-heading);
+  font-size: 0.9rem;
+  color: var(--zk-color-primary);
+  margin-bottom: 4px;
+}
+
+.tooltip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tooltip-tag {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  background: rgba(20, 181, 255, 0.2);
+  border: 1px solid rgba(20, 181, 255, 0.4);
+  border-radius: 50px;
+  color: #5ddbff;
+}
+
+.graph-controls {
+  position: absolute;
+  top: var(--zk-space-md);
+  right: var(--zk-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--zk-space-sm);
+}
+
+.control-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--zk-glass-bg);
+  border: 1px solid var(--zk-glass-border);
+  border-radius: var(--zk-radius-md);
+  color: var(--zk-color-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  background: rgba(20, 181, 255, 0.2);
+  border-color: var(--zk-color-primary);
+  color: var(--zk-color-primary);
+}
+
+@media (max-width: 768px) {
+  .graph-container {
+    padding: var(--zk-space-md);
+  }
+
+  .graph-title {
+    font-size: 2rem;
+  }
+
+  .graph-canvas-container {
+    min-height: 400px;
+  }
+
+  #graph-svg {
+    min-height: 400px;
+  }
+}

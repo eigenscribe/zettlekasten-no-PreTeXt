@@ -1,0 +1,59 @@
+{
+  "$schema": "notes-graph.schema.json",
+  "metadata": {
+    "title": "Zettelkasten Knowledge Graph",
+    "generated": "2025-11-10",
+    "version": "1.0"
+  },
+  "categories": {
+    "prototypes": { "color": "#a855f7", "label": "Prototypes" },
+    "tutorials": { "color": "#14b5ff", "label": "Tutorials" },
+    "howto": { "color": "#22f792", "label": "How-to Guides" },
+    "explanations": { "color": "#f78166", "label": "Explanations" },
+    "reference": { "color": "#fbbf24", "label": "Reference" }
+  },
+  "nodes": [
+    {
+      "id": "202511100005",
+      "title": "Local Setup Guide",
+      "group": "tutorials",
+      "url": "notes/202511100005.html",
+      "tags": ["tutorial", "setup", "development"]
+    },
+    {
+      "id": "202511100001",
+      "title": "Introduction to Topology",
+      "group": "prototypes",
+      "url": "notes/202511100001.html",
+      "tags": ["topology", "mathematics", "foundations"]
+    },
+    {
+      "id": "202511100002",
+      "title": "Metric Spaces",
+      "group": "prototypes",
+      "url": "notes/202511100002.html",
+      "tags": ["analysis", "metric-spaces", "topology"]
+    },
+    {
+      "id": "202511100003",
+      "title": "Continuous Functions",
+      "group": "prototypes",
+      "url": "notes/202511100003.html",
+      "tags": ["analysis", "continuity", "calculus"]
+    },
+    {
+      "id": "202511100004",
+      "title": "Convergence of Sequences",
+      "group": "prototypes",
+      "url": "notes/202511100004.html",
+      "tags": ["analysis", "sequences", "limits"]
+    }
+  ],
+  "links": [
+    { "source": "202511100001", "target": "202511100002" },
+    { "source": "202511100001", "target": "202511100003" },
+    { "source": "202511100002", "target": "202511100004" },
+    { "source": "202511100003", "target": "202511100002" },
+    { "source": "202511100004", "target": "202511100003" }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Graph - Zettelkasten Math Journal</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="graph.css">
+  
+  <!-- D3.js (required) -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body class="graph-page">
+  
+  <div class="graph-container">
+    <!-- Header -->
+    <header class="graph-header">
+      <h1 class="graph-title">Knowledge Graph</h1>
+      <p class="graph-subtitle">Explore the connections between your mathematical concepts</p>
+    </header>
+    
+    <!-- Graph Canvas -->
+    <div class="graph-canvas-container">
+      <svg id="graph-svg"></svg>
+      <!-- Tooltip and controls are injected by graph.js -->
+    </div>
+    
+    <!-- Legend -->
+    <div class="graph-legend">
+      <h3>Categories</h3>
+      <div id="graph-legend-items" class="legend-items">
+        <!-- Legend items are injected by graph.js -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Initialize Graph -->
+  <script type="module">
+    import { initGraph } from './graph.js';
+    
+    // Initialize with your data file
+    // Options can customize behavior:
+    // - nodeRadius: Base radius for nodes (default: 8)
+    // - linkDistance: Distance between linked nodes (default: 120)
+    // - chargeStrength: Repulsion force (default: -400)
+    // - fontSize: Label font size (default: 11)
+    
+    initGraph('notes-graph.json', '#graph-svg', {
+      linkDistance: 100,
+      chargeStrength: -350
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "notes-graph.schema.json",
+  "title": "Zettelkasten Knowledge Graph Data",
+  "description": "Schema for knowledge graph visualization data",
+  "type": "object",
+  "required": ["nodes", "links"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "description": "Optional metadata about the graph",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Graph title"
+        },
+        "generated": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the data was generated"
+        },
+        "version": {
+          "type": "string",
+          "description": "Data format version"
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "description": "Category definitions with colors and labels",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["color", "label"],
+        "properties": {
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "Hex color for the category"
+          },
+          "label": {
+            "type": "string",
+            "description": "Human-readable category name"
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Array of note nodes",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the note (e.g., timestamp-based ID)"
+          },
+          "title": {
+            "type": "string",
+            "description": "Note title displayed on the graph"
+          },
+          "group": {
+            "type": "string",
+            "description": "Category key (must match a key in 'categories')",
+            "enum": ["prototypes", "tutorials", "howto", "explanations", "reference"]
+          },
+          "url": {
+            "type": "string",
+            "description": "URL to navigate to when node is clicked"
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tags associated with the note",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "description": "Array of connections between nodes",
+      "items": {
+        "type": "object",
+        "required": ["source", "target"],
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "ID of the source node"
+          },
+          "target": {
+            "type": "string",
+            "description": "ID of the target node"
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "metadata": {
+        "title": "My Knowledge Graph",
+        "generated": "2025-11-10",
+        "version": "1.0"
+      },
+      "categories": {
+        "prototypes": { "color": "#a855f7", "label": "Prototypes" },
+        "tutorials": { "color": "#14b5ff", "label": "Tutorials" }
+      },
+      "nodes": [
+        {
+          "id": "note-001",
+          "title": "Introduction to Topology",
+          "group": "prototypes",
+          "url": "notes/note-001.html",
+          "tags": ["topology", "mathematics"]
+        }
+      ],
+      "links": [
+        { "source": "note-001", "target": "note-002" }
+      ]
+    }
+  ]
+}
