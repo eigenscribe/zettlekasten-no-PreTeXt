@@ -1,0 +1,669 @@
+/*
+ * PreTeXt Glassmorphic Theme
+ * Purple-Blue glassmorphic effect with Aclonica typography
+ * 
+ * A standalone theme for PreTeXt-generated HTML sites.
+ * Separate from custom.css - use this for the mystical glass aesthetic.
+ * 
+ * Usage:
+ *   <link rel="stylesheet" href="pretext-glass.css">
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Fira+Code:wght@400;500&display=swap');
+
+/* ============================================
+   Design Tokens
+   ============================================ */
+:root {
+  /* Core Colors */
+  --ptg-color-bg: #0d1117;
+  --ptg-color-surface: #161b22;
+  --ptg-color-primary: #14b5ff;
+  --ptg-color-secondary: #a855f7;
+  --ptg-color-accent: #7652f5;
+  --ptg-color-text: whitesmoke;
+  --ptg-color-muted: #8b949e;
+  --ptg-color-link: #7652f5;
+  --ptg-color-link-hover: #a855f7;
+  --ptg-color-math: #00f5db;
+  --ptg-color-warning: #ffa657;
+  --ptg-color-success: #22f792;
+  --ptg-color-error: #f78166;
+
+  /* Purple-Blue Gradients */
+  --ptg-gradient-purple-blue: linear-gradient(135deg, #a855f7 0%, #7652f5 50%, #14b5ff 100%);
+  --ptg-gradient-cyan-blue: linear-gradient(130deg, #00ffee, #0a95eb);
+  --ptg-gradient-blue-purple: linear-gradient(to right bottom, #00e8ff, #14b5ff, #5280ff, #7952f5);
+  --ptg-gradient-purple-glow: linear-gradient(145deg, rgba(168, 85, 247, 0.3), rgba(118, 82, 245, 0.2));
+  --ptg-gradient-subtle: linear-gradient(180deg, rgba(168, 85, 247, 0.1), rgba(20, 181, 255, 0.05));
+
+  /* Typography */
+  --ptg-font-heading: 'Aclonica', sans-serif;
+  --ptg-font-body: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --ptg-font-mono: 'Fira Code', 'Consolas', monospace;
+  --ptg-font-math: 'Times New Roman', 'STIX Two Math', serif;
+
+  /* Spacing Scale */
+  --ptg-space-xs: 0.25rem;
+  --ptg-space-sm: 0.5rem;
+  --ptg-space-md: 1rem;
+  --ptg-space-lg: 1.5rem;
+  --ptg-space-xl: 2rem;
+  --ptg-space-2xl: 3rem;
+
+  /* Border Radii */
+  --ptg-radius-sm: 4px;
+  --ptg-radius-md: 8px;
+  --ptg-radius-lg: 16px;
+  --ptg-radius-xl: 24px;
+  --ptg-radius-pill: 50px;
+
+  /* Glassmorphic Effect */
+  --ptg-glass-bg: rgba(13, 17, 23, 0.75);
+  --ptg-glass-bg-light: rgba(22, 27, 34, 0.6);
+  --ptg-glass-border: rgba(168, 85, 247, 0.2);
+  --ptg-glass-border-hover: rgba(168, 85, 247, 0.4);
+  --ptg-glass-blur: 12px;
+  --ptg-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 40px rgba(168, 85, 247, 0.1);
+
+  /* Transitions */
+  --ptg-transition-fast: 0.15s ease;
+  --ptg-transition-normal: 0.3s ease;
+  --ptg-transition-slow: 0.5s ease;
+}
+
+/* ============================================
+   Base Reset & Body
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ptg-color-bg);
+  background-image: url('images/wisp-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: var(--ptg-font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ptg-color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ptg-gradient-purple-blue);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7, #7652f5);
+}
+
+/* ============================================
+   Typography - Headings
+   ============================================ */
+h1, h2, h3, h4, h5, h6,
+.ptx-content h1,
+.ptx-content h2,
+.ptx-content h3,
+.ptx-content h4,
+.ptx-content h5,
+.ptx-content h6 {
+  font-family: var(--ptg-font-heading);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-top: var(--ptg-space-xl);
+  margin-bottom: var(--ptg-space-md);
+}
+
+h1,
+.ptx-content h1 {
+  font-size: 2.5rem;
+  background: var(--ptg-gradient-blue-purple);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+h2,
+.ptx-content h2 {
+  font-size: 1.875rem;
+  color: var(--ptg-color-primary);
+}
+
+h3,
+.ptx-content h3 {
+  font-size: 1.5rem;
+  color: var(--ptg-color-secondary);
+}
+
+h4,
+.ptx-content h4 {
+  font-size: 1.25rem;
+  color: var(--ptg-color-accent);
+}
+
+h5, h6,
+.ptx-content h5,
+.ptx-content h6 {
+  font-size: 1.1rem;
+  color: var(--ptg-color-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   Typography - Body Text
+   ============================================ */
+p {
+  margin-bottom: var(--ptg-space-md);
+  color: var(--ptg-color-text);
+}
+
+a {
+  color: var(--ptg-color-link);
+  text-decoration: none;
+  transition: color var(--ptg-transition-fast);
+}
+
+a:hover {
+  color: var(--ptg-color-link-hover);
+  text-decoration: underline;
+}
+
+strong, b {
+  font-weight: 700;
+  color: var(--ptg-color-text);
+}
+
+em, i {
+  font-style: italic;
+}
+
+/* ============================================
+   Glass Card Container
+   ============================================ */
+.glass-card,
+.ptx-content section,
+.ptx-content article,
+.ptx-main {
+  background: var(--ptg-glass-bg);
+  border: 1px solid var(--ptg-glass-border);
+  border-radius: var(--ptg-radius-lg);
+  padding: var(--ptg-space-xl);
+  backdrop-filter: blur(var(--ptg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--ptg-glass-blur));
+  box-shadow: var(--ptg-glass-shadow);
+  transition: border-color var(--ptg-transition-normal), box-shadow var(--ptg-transition-normal);
+}
+
+.glass-card:hover,
+.ptx-content section:hover {
+  border-color: var(--ptg-glass-border-hover);
+  box-shadow: var(--ptg-glass-shadow), 0 0 60px rgba(168, 85, 247, 0.15);
+}
+
+/* ============================================
+   Tags / Pills
+   ============================================ */
+.tag,
+.ptx-tag,
+.badge {
+  display: inline-block;
+  font-family: var(--ptg-font-heading);
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  background: linear-gradient(145deg, rgba(20, 181, 255, 0.2), rgba(0, 112, 235, 0.15));
+  border: 1px solid rgba(20, 181, 255, 0.4);
+  border-radius: var(--ptg-radius-pill);
+  color: #5ddbff;
+  transition: all var(--ptg-transition-normal);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tag:hover,
+.ptx-tag:hover,
+.badge:hover {
+  background: linear-gradient(145deg, rgba(20, 181, 255, 0.3), rgba(0, 112, 235, 0.25));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 181, 255, 0.3);
+}
+
+.tag-purple,
+.id-badge {
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.25), rgba(118, 82, 245, 0.2));
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #d8b4fe;
+  border-radius: var(--ptg-radius-sm);
+  font-family: var(--ptg-font-mono);
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+.id-badge:hover {
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+}
+
+/* ============================================
+   Code Blocks
+   ============================================ */
+code,
+.ptx-content code {
+  font-family: var(--ptg-font-mono);
+  font-size: 0.9em;
+  padding: 2px 6px;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: var(--ptg-radius-sm);
+  color: var(--ptg-color-math);
+}
+
+pre,
+.ptx-content pre {
+  font-family: var(--ptg-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding: var(--ptg-space-lg);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--ptg-glass-border);
+  border-radius: var(--ptg-radius-md);
+  overflow-x: auto;
+  margin: var(--ptg-space-lg) 0;
+}
+
+pre code,
+.ptx-content pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* ============================================
+   Math Display
+   ============================================ */
+.MathJax,
+mjx-container,
+.ptx-content .displaymath,
+.ptx-content .inlinemath {
+  color: var(--ptg-color-math) !important;
+}
+
+.ptx-content .displaymath {
+  padding: var(--ptg-space-lg);
+  margin: var(--ptg-space-lg) 0;
+  background: rgba(0, 245, 219, 0.05);
+  border-left: 3px solid var(--ptg-color-math);
+  border-radius: var(--ptg-radius-sm);
+}
+
+/* ============================================
+   Blockquotes
+   ============================================ */
+blockquote,
+.ptx-content blockquote {
+  padding: var(--ptg-space-lg);
+  margin: var(--ptg-space-lg) 0;
+  background: rgba(168, 85, 247, 0.1);
+  border-left: 4px solid var(--ptg-color-secondary);
+  border-radius: var(--ptg-radius-sm);
+  font-style: italic;
+  color: var(--ptg-color-muted);
+}
+
+blockquote p:last-child,
+.ptx-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Lists
+   ============================================ */
+ul, ol,
+.ptx-content ul,
+.ptx-content ol {
+  padding-left: var(--ptg-space-xl);
+  margin-bottom: var(--ptg-space-md);
+}
+
+li,
+.ptx-content li {
+  margin-bottom: var(--ptg-space-sm);
+}
+
+ul li::marker {
+  color: var(--ptg-color-primary);
+}
+
+ol li::marker {
+  color: var(--ptg-color-secondary);
+  font-family: var(--ptg-font-heading);
+}
+
+/* ============================================
+   Links & Cross-references
+   ============================================ */
+a.xref,
+.ptx-content a.internal {
+  color: var(--ptg-color-accent);
+  padding: 2px 8px;
+  background: rgba(118, 82, 245, 0.1);
+  border-radius: var(--ptg-radius-sm);
+  transition: all var(--ptg-transition-normal);
+}
+
+a.xref:hover,
+.ptx-content a.internal:hover {
+  background: rgba(118, 82, 245, 0.25);
+  color: var(--ptg-color-link-hover);
+  transform: translateX(3px);
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+table,
+.ptx-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--ptg-space-lg) 0;
+  background: var(--ptg-glass-bg-light);
+  border: 1px solid var(--ptg-glass-border);
+  border-radius: var(--ptg-radius-md);
+  overflow: hidden;
+}
+
+th,
+.ptx-content th {
+  font-family: var(--ptg-font-heading);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: var(--ptg-space-md);
+  background: rgba(168, 85, 247, 0.2);
+  color: var(--ptg-color-secondary);
+  text-align: left;
+}
+
+td,
+.ptx-content td {
+  padding: var(--ptg-space-md);
+  border-top: 1px solid var(--ptg-glass-border);
+}
+
+tr:hover td {
+  background: rgba(168, 85, 247, 0.05);
+}
+
+/* ============================================
+   Navigation & Sidebar
+   ============================================ */
+.ptx-toc,
+.ptx-sidebar,
+nav {
+  background: var(--ptg-glass-bg);
+  border: 1px solid var(--ptg-glass-border);
+  backdrop-filter: blur(var(--ptg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--ptg-glass-blur));
+}
+
+.ptx-toc a,
+.ptx-sidebar a {
+  font-family: var(--ptg-font-heading);
+  font-size: 0.9rem;
+  color: var(--ptg-color-muted);
+  padding: var(--ptg-space-sm) var(--ptg-space-md);
+  display: block;
+  border-radius: var(--ptg-radius-sm);
+  transition: all var(--ptg-transition-normal);
+}
+
+.ptx-toc a:hover,
+.ptx-sidebar a:hover {
+  color: var(--ptg-color-primary);
+  background: rgba(20, 181, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.ptx-toc a.active,
+.ptx-sidebar a.active {
+  color: var(--ptg-color-primary);
+  background: rgba(20, 181, 255, 0.15);
+  border-left: 3px solid var(--ptg-color-primary);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+button,
+.btn,
+.ptx-content button {
+  font-family: var(--ptg-font-heading);
+  font-size: 0.875rem;
+  padding: var(--ptg-space-sm) var(--ptg-space-lg);
+  background: var(--ptg-gradient-purple-blue);
+  border: none;
+  border-radius: var(--ptg-radius-md);
+  color: white;
+  cursor: pointer;
+  transition: all var(--ptg-transition-normal);
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+}
+
+button:hover,
+.btn:hover,
+.ptx-content button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--ptg-color-secondary);
+  color: var(--ptg-color-secondary);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: rgba(168, 85, 247, 0.15);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* ============================================
+   Warnings & Notices
+   ============================================ */
+.warning,
+.notice,
+.ptx-content .warning {
+  padding: var(--ptg-space-md) var(--ptg-space-lg);
+  margin: var(--ptg-space-lg) 0;
+  border-radius: var(--ptg-radius-md);
+  border: 1px solid;
+}
+
+.warning {
+  background: rgba(255, 166, 87, 0.1);
+  border-color: var(--ptg-color-warning);
+  color: var(--ptg-color-warning);
+}
+
+.notice-info {
+  background: rgba(20, 181, 255, 0.1);
+  border-color: var(--ptg-color-primary);
+  color: var(--ptg-color-primary);
+}
+
+.notice-success {
+  background: rgba(34, 247, 146, 0.1);
+  border-color: var(--ptg-color-success);
+  color: var(--ptg-color-success);
+}
+
+/* ============================================
+   Collapsible Sections
+   ============================================ */
+details {
+  background: var(--ptg-glass-bg-light);
+  border: 1px solid var(--ptg-glass-border);
+  border-radius: var(--ptg-radius-md);
+  margin: var(--ptg-space-md) 0;
+  overflow: hidden;
+}
+
+summary {
+  font-family: var(--ptg-font-heading);
+  padding: var(--ptg-space-md) var(--ptg-space-lg);
+  cursor: pointer;
+  color: var(--ptg-color-secondary);
+  transition: all var(--ptg-transition-normal);
+}
+
+summary:hover {
+  background: rgba(168, 85, 247, 0.1);
+}
+
+details[open] summary {
+  border-bottom: 1px solid var(--ptg-glass-border);
+}
+
+details > *:not(summary) {
+  padding: var(--ptg-space-lg);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer,
+.ptx-footer {
+  background: var(--ptg-glass-bg);
+  border-top: 1px solid var(--ptg-glass-border);
+  padding: var(--ptg-space-xl);
+  text-align: center;
+  color: var(--ptg-color-muted);
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.text-gradient {
+  background: var(--ptg-gradient-blue-purple);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+.glow-purple {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(20, 181, 255, 0.4);
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+  :root {
+    --ptg-space-xl: 1.5rem;
+    --ptg-space-2xl: 2rem;
+  }
+
+  h1,
+  .ptx-content h1 {
+    font-size: 2rem;
+  }
+
+  h2,
+  .ptx-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .glass-card,
+  .ptx-content section {
+    padding: var(--ptg-space-lg);
+    border-radius: var(--ptg-radius-md);
+  }
+
+  pre {
+    font-size: 0.8rem;
+    padding: var(--ptg-space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  h1,
+  .ptx-content h1 {
+    font-size: 1.75rem;
+  }
+
+  body {
+    font-size: 0.95rem;
+  }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .glass-card,
+  .ptx-content section {
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+
+  a {
+    color: #333;
+  }
+}
